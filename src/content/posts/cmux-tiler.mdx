@@ -1,0 +1,42 @@
+---
+title: "cmux 창을 한 번에 2×2로 나누는 도구, cmux-tiler"
+date: 2026-11-28
+tags: [cmux, macOS, CLI, TypeScript]
+excerpt: "cmux에서 코딩 에이전트, 개발 서버, 로그를 함께 띄울 때 창 크기를 손으로 맞추는 일을 줄여주는 macOS용 CLI를 만들었다."
+---
+
+코딩 에이전트와 개발 서버, 로그를 cmux 한 화면에 띄우면 창을 여러 번 나누게 된다. 분할할 때마다 방금 선택한 창만 반으로 줄어서, 네 칸을 다 만들고 나면 경계를 다시 손으로 맞추곤 했다. 반복해서 하던 배치를 명령 하나로 만들고 싶어서 `cmux-tiler`를 만들었다.
+
+## 설치하고 2×2 띄워보기
+
+macOS에 cmux, Node.js 23.6 이상, Xcode 명령줄 도구가 필요하다. 아래 명령으로 화면 측정 도구를 빌드하고 CLI를 설치한다.
+
+```bash
+git clone https://github.com/ganggyunggyu/cmux-tiler.git
+cd cmux-tiler
+./install.sh
+```
+
+셸에서 명령을 찾지 못하면 `$HOME/.local/bin`을 `PATH`에 추가한다. macOS 시스템 설정에서 명령을 실행할 터미널 앱에 화면 기록을 허용하고, 어두운 테마를 적용한 cmux 터미널 안에서 아래 명령을 실행한다.
+
+```bash
+cmux-tiler grid 2x2 --name dev
+```
+
+`dev` 워크스페이스에 창 네 개를 만들고 크기를 고르게 맞춘다. 기존 워크스페이스라면 `cmux list-workspaces`로 참조값을 확인한 뒤 `cmux-tiler even workspace:34`처럼 실행하면 된다. 예시의 `workspace:34`는 실제로 조정할 워크스페이스의 참조값으로 바꾼다.
+
+## 화면에서 경계를 재는 이유
+
+Swift 도구가 대상 cmux 창을 로컬에서 캡처해 창 헤더 아이콘을 기준으로 경계를 찾는다. CLI는 그 위치를 보고 `cmux resize-pane`으로 경계 하나를 움직인 뒤 다시 잰다. 한 경계를 움직이면 연결된 다른 경계도 함께 밀리기 때문에 매번 다시 측정한다. 캡처 파일은 측정 뒤 삭제한다.
+
+테마나 디스플레이 배율이 다르면 창 감지 결과도 달라질 수 있다. 격자 형태에서 벗어난 배치는 크기 조정에 실패할 수 있다. 설치와 옵션은 [한국어 README](https://github.com/ganggyunggyu/cmux-tiler/blob/main/README.ko.md)에 정리했다.
+
+cmux를 쓰고 있다면 2×2나 3×2로 한번 나눠 보고 어떤 용도로 썼는지 알려주세요. 잘 안 됐다면 cmux 버전, 테마, 디스플레이 배율을 [GitHub Issues](https://github.com/ganggyunggyu/cmux-tiler/issues/new)에 남겨주시면 재현하는 데 도움이 됩니다. 써보고 편했다면 [GitHub Star](https://github.com/ganggyunggyu/cmux-tiler)도 환영합니다.
+
+## English
+
+I built `cmux-tiler` because I kept dragging pane dividers after setting up the same workspace for coding agents, a dev server, and logs. Run `cmux-tiler grid 2x2 --name dev` inside cmux to create and balance four panes. Use `cmux-tiler even workspace:34` with your own workspace reference to balance an existing layout.
+
+The tool measures pane edges from a local window capture, so macOS screen recording permission is required. Theme and display scaling can affect detection. If you try it on your own setup, I'd like to hear where it helped and where it got in the way.
+
+[Install and usage](https://github.com/ganggyunggyu/cmux-tiler) · [Share feedback](https://github.com/ganggyunggyu/cmux-tiler/issues/new)
