@@ -32,7 +32,7 @@ const links: LinkItem[] = [
   },
   {
     name: 'Portfolio',
-    url: 'https://yourportfolio.com',
+    url: '/portfolio',
     icon: <HiLink />,
     color: '#a0826d',
   },

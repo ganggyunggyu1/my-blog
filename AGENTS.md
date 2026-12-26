@@ -25,3 +25,7 @@
 - `pnpm build`
 - `pnpm start`
 - `pnpm lint`
+
+## Portfolio checks
+- Social links live in `src/features/social-links/SocialLinks.tsx`. Portfolio front matter in `src/content/portfolios` feeds both the listing and the detail page.
+- After `pnpm build`, verify the homepage link, the project link and the period in `out/portfolio.html` and `out/portfolio/<slug>.html`.
