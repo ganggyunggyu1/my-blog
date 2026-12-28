@@ -16,7 +16,7 @@
 - MDX 기반 포스트/포트폴리오 작성 및 상세 페이지 렌더링 (문법 하이라이팅, 목차, 읽기 진행률 표시)
 - 글자 수·한글 비율 기반 예상 읽기 시간 자동 계산
 - 태그·글자 수 기반으로 책 색상/높이를 계산하는 책장(Bookshelf) 형태의 포스트 목록
-- 프론트매터 입력 폼 + Monaco 기반 코드 에디터 + 실시간 미리보기로 구성된 `/editor` MDX 작성 도구 (서버 저장 없이 `.mdx` 파일 다운로드)
+- 프론트매터 입력 폼, 본문 입력 칸, 실시간 미리보기로 구성된 `/editor` MDX 작성 도구 (서버 저장 없이 `.mdx` 파일 다운로드)
 - 다크/라이트 테마 토글, 스크롤 애니메이션, 모바일 반응형 헤더(햄버거 메뉴 + 플로팅 테마 버튼)
 
 ## 기술 스택
@@ -29,7 +29,6 @@
 | 콘텐츠 | MDX (`@next/mdx`, `next-mdx-remote`, `gray-matter`, `remark-gfm`, `rehype-prism-plus`, `rehype-slug`) |
 | 상태 관리 | Jotai |
 | 서버 상태 | TanStack Query |
-| 코드 에디터 | `@monaco-editor/react` |
 | 유틸 | `clsx` + `tailwind-merge` (`cn`), `date-fns` |
 | 아키텍처 | FSD (Feature-Sliced Design) |
 
@@ -80,8 +79,8 @@ pnpm dev
 # 프로덕션 빌드 (Turbopack, 정적 export)
 pnpm build
 
-# 빌드 결과물 서빙
-pnpm start
+# 빌드 결과물 열어 보기
+npx serve out
 
 # 린트
 pnpm lint
