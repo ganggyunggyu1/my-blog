@@ -13,7 +13,7 @@ excerpt: "cmux에서 코딩 에이전트, 개발 서버, 로그를 함께 띄울
 macOS에 cmux, Node.js 23.6 이상, Xcode 명령줄 도구가 필요하다. 아래 명령으로 화면 측정 도구를 빌드하고 CLI를 설치한다.
 
 ```bash
-git clone https://github.com/ganggyunggyu/cmux-tiler.git
+git clone https://github.com/ganggyunggyu1/cmux-tiler.git
 cd cmux-tiler
 ./install.sh
 ```
@@ -30,9 +30,9 @@ cmux-tiler grid 2x2 --name dev
 
 Swift 도구가 대상 cmux 창을 로컬에서 캡처해 창 헤더 아이콘을 기준으로 경계를 찾는다. CLI는 그 위치를 보고 `cmux resize-pane`으로 경계 하나를 움직인 뒤 다시 잰다. 한 경계를 움직이면 연결된 다른 경계도 함께 밀리기 때문에 매번 다시 측정한다. 캡처 파일은 측정 뒤 삭제한다.
 
-테마나 디스플레이 배율이 다르면 창 감지 결과도 달라질 수 있다. 격자 형태에서 벗어난 배치는 크기 조정에 실패할 수 있다. 설치와 옵션은 [한국어 README](https://github.com/ganggyunggyu/cmux-tiler/blob/main/README.ko.md)에 정리했다.
+테마나 디스플레이 배율이 다르면 창 감지 결과도 달라질 수 있다. 격자 형태에서 벗어난 배치는 크기 조정에 실패할 수 있다. 설치와 옵션은 [한국어 README](https://github.com/ganggyunggyu1/cmux-tiler/blob/main/README.ko.md)에 정리했다.
 
-cmux를 쓰고 있다면 2×2나 3×2로 한번 나눠 보고 어떤 용도로 썼는지 알려주세요. 잘 안 됐다면 cmux 버전, 테마, 디스플레이 배율을 [GitHub Issues](https://github.com/ganggyunggyu/cmux-tiler/issues/new)에 남겨주시면 재현하는 데 도움이 됩니다. 써보고 편했다면 [GitHub Star](https://github.com/ganggyunggyu/cmux-tiler)도 환영합니다.
+cmux를 쓰고 있다면 2×2나 3×2로 한번 나눠 보고 어떤 용도로 썼는지 알려주세요. 잘 안 됐다면 cmux 버전, 테마, 디스플레이 배율을 [GitHub Issues](https://github.com/ganggyunggyu1/cmux-tiler/issues/new)에 남겨주시면 재현하는 데 도움이 됩니다. 써보고 편했다면 [GitHub Star](https://github.com/ganggyunggyu1/cmux-tiler)도 환영합니다.
 
 ## English
 
@@ -40,4 +40,4 @@ I built `cmux-tiler` because I kept dragging pane dividers after setting up the 
 
 The tool measures pane edges from a local window capture, so macOS screen recording permission is required. Theme and display scaling can affect detection. If you try it on your own setup, I'd like to hear where it helped and where it got in the way.
 
-[Install and usage](https://github.com/ganggyunggyu/cmux-tiler) · [Share feedback](https://github.com/ganggyunggyu/cmux-tiler/issues/new)
+[Install and usage](https://github.com/ganggyunggyu1/cmux-tiler) · [Share feedback](https://github.com/ganggyunggyu1/cmux-tiler/issues/new)

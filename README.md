@@ -1,8 +1,9 @@
 # 개발 블로그 (kkk-blog)
 
-> 강경규 기술 블로그 — 현재 유지보수 중단 상태(보관용 프로젝트). 마지막 커밋은 2026-06-10.
+강경규의 개발 블로그와 포트폴리오 글을 담은 사이트다.
 
-- 배포: https://vercel.com/ganggyunggyus-projects
+- 사이트: https://my-blog-ivory-nine.vercel.app
+- 글 원본: `src/content/posts`, `src/content/portfolios`. 앞부분에 `draft: true`를 적은 글은 사이트에 나오지 않는다.
 
 ## 프로젝트 개요
 
