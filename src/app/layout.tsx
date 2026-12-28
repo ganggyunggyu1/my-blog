@@ -8,10 +8,10 @@ import { ScrollToTop } from '@/shared/ui/scroll-to-top';
 export const metadata: Metadata = {
   title: 'gnggnggyu_log',
   description:
-    '프론트엔드 개발자 감겸규의 기술 블로그입니다. Next.js, React, TypeScript를 활용한 개발 경험을 공유합니다.',
-  authors: [{ name: '감겸규' }],
+    '프론트엔드 개발자 강경규의 기술 블로그입니다. Next.js, React, TypeScript를 활용한 개발 경험을 공유합니다.',
+  authors: [{ name: '강경규' }],
   keywords: [
-    '감겸규',
+    '강경규',
     '프론트엔드',
     'React',
     'Next.js',

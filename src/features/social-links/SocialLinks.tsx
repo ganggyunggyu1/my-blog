@@ -14,19 +14,19 @@ interface LinkItem {
 const links: LinkItem[] = [
   {
     name: 'GitHub',
-    url: 'https://github.com/ganggyunggyu',
+    url: 'https://github.com/ganggyunggyu1',
     icon: <FaGithub />,
     color: '#333333',
   },
   {
     name: 'LinkedIn',
-    url: 'www.linkedin.com/in/gyunggyugang',
+    url: 'https://www.linkedin.com/in/gyunggyugang',
     icon: <FaLinkedin />,
     color: '#0A66C2',
   },
   {
     name: 'Email',
-    url: 'ganggyunggyi@gmail.com',
+    url: 'mailto:ganggyunggyu@gmail.com',
     icon: <FaEnvelope />,
     color: '#EA4335',
   },
@@ -37,6 +37,8 @@ const links: LinkItem[] = [
     color: '#a0826d',
   },
 ];
+
+const isWebsite = (url: string) => url.startsWith('https://');
 
 export const SocialLinks = () => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.5 });
@@ -61,8 +63,8 @@ export const SocialLinks = () => {
             <a
               key={link.name}
               href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={isWebsite(link.url) ? '_blank' : undefined}
+              rel={isWebsite(link.url) ? 'noopener noreferrer' : undefined}
               className="group relative"
               style={{
                 animation: `fade-in-up 0.5s ease-out ${index * 0.1}s both`,
