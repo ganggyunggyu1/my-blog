@@ -1,7 +1,6 @@
 ---
 description: 5개 AI 엔진을 통합한 네이버 블로그 SEO 최적화 원고 자동 생성 플랫폼
 thumbnail: /images/portfolio/blog-analyzer-thumb.png
-github: https://github.com/ganggyunggyu/blog_analyzer
 featured: true
 period: 2025.09 ~ 현재
 role: 1인 개발 (백엔드, AI 통합)
@@ -83,7 +82,7 @@ def parse_json_response(response_text: str) -> dict:
 - 문장 길이가 일정함
 - 감정 표현이 없음
 
-**해결:** [\_prompts/rules/human_writing_style.py](_prompts/rules/human_writing_style.py)에 인간화 규칙을 정의했다.
+**해결:** `_prompts/rules/human_writing_style.py`에 인간화 규칙을 정의했다.
 
 ```python
 # 핵심 규칙 발췌
@@ -159,7 +158,7 @@ async with llm_semaphore:
 - "3,000원" 같은 숫자+단위는 분리하면 안 됨
 - 마침표가 있어도 소수점이면 줄바꿈하면 안 됨
 
-**해결:** [ai_lib/line_break_service.py](ai_lib/line_break_service.py)에서 AI 기반 줄바꿈 처리를 구현했다.
+**해결:** `ai_lib/line_break_service.py`에서 AI 기반 줄바꿈 처리를 구현했다.
 
 ```python
 line_break_prompt = """
