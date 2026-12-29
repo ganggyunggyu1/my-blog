@@ -1,0 +1,68 @@
+---
+kind: AI
+title: 음성 비서가 자기 목소리를 명령으로 듣지 않게 하기
+date: 2026-12-29
+tags: [TypeScript, 음성, Vitest]
+excerpt: 말할 때 마이크를 끄면 될 것 같지만, 겹치는 말과 남은 울림, 실패한 말하기 때문에 네 군데가 틀어졌어요.
+---
+
+맥에서 도는 음성 비서를 만들고 있어요. 대답은 `say`로 스피커에서 나오고, 마이크는 늘 켜져 있어요. 그대로 두면 비서가 한 말이 마이크로 다시 들어와 명령처럼 읽혀요.
+
+가장 쉬운 답은 말하기 전에 마이크를 끄고, 끝나면 켜는 거예요. 그런데 이대로면 네 군데에서 틀어져요.
+
+## 겹쳐서 말하면 일찍 켜져요
+
+알림이 울리는 중에 대답이 시작되면, 앞의 말이 끝나면서 마이크가 켜져 버려요. 뒤의 말이 아직 나오고 있는데도요. 그래서 지금 말하고 있는 수를 세고, 0이 될 때만 켜요.
+
+## 말이 끝나도 방에 소리가 남아요
+
+스피커가 멈춘 순간에도 울림이 남아 마이크에 들어가요. 그래서 0.8초를 더 기다려요. 대사를 주고받는 설명 모드는 바로 대답을 들어야 해서 0.35초만 기다려요.
+
+## 말하기가 실패하면 마이크가 영영 꺼져요
+
+`say`가 오류로 끝나면 켜는 코드까지 가지 못해요. `finally`에 넣어 어떻게 끝나든 풀어요.
+
+## 먼저 걸어 둔 타이머가 일찍 켜요
+
+앞 말이 끝나 타이머가 돌고 있는데 짧은 말이 또 시작되면, 앞 타이머가 남은 시간만큼만 막아요. 새 말을 시작할 때 타이머를 지워요.
+
+```typescript
+export const createMuteGuard = (
+  { mute, delayMs }: Options,
+) => {
+  let active = 0;
+  let timer:
+    | ReturnType<typeof setTimeout>
+    | undefined;
+
+  const release = (delay: number) => {
+    active -= 1;
+    if (active > 0) return;
+    timer = setTimeout(() => {
+      if (active === 0) mute(false);
+    }, delay);
+  };
+
+  const run = async (
+    speak: () => Promise<void>,
+    delay = delayMs,
+  ) => {
+    if (timer) clearTimeout(timer);
+    active += 1;
+    mute(true);
+    try {
+      await speak();
+    } finally {
+      release(delay);
+    }
+  };
+
+  return { run, busy: () => active > 0 };
+};
+```
+
+## 소리 없이 시험하기
+
+마이크와 스피커 없이도 확인할 수 있게 `mute`를 밖에서 받아요. 시험에서는 가짜 시계를 돌려 799ms까지는 꺼져 있고 800ms에 딱 한 번 켜지는지 봐요. 두 말이 겹칠 때, 말하기가 실패할 때, 짧은 말이 끼어들 때도 따로 확인해요.
+
+`busy()`는 덤으로 생겼어요. 설명 모드는 대사 사이에 잠깐 쉬는데, 사용자가 말하고 있거나 비서가 아직 말하는 중이면 다음 대사를 미뤄요. `busy()`가 그걸 알려 줘요.
