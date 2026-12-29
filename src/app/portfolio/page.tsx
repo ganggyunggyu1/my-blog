@@ -1,13 +1,15 @@
 import { getAllPortfolios } from '@/entities/portfolio';
 import { PortfolioList } from '@/features/portfolio-list';
-
-export default function PortfolioPage() {
-  const portfolios = getAllPortfolios();
-
-  return (
-    <div className="max-w-6xl mx-auto">
-      <h1 className="text-4xl font-bold mb-8">포트폴리오</h1>
-      <PortfolioList portfolios={portfolios} />
+export const metadata = { title: '만든 것 | 강경규' };
+const PortfolioPage = () => (
+  <div className="wrap">
+    <div className="head">
+      <h1>만든 것</h1>
+      <p>무엇을 넣으면 무엇이 나오는지로 적었어요.</p>
     </div>
-  );
-}
+    <PortfolioList
+      items={getAllPortfolios().filter(({ slug }) => !['kinoton', 'image-setakgi'].includes(slug))}
+    />
+  </div>
+);
+export default PortfolioPage;

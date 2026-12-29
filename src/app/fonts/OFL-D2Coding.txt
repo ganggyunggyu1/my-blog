@@ -1,0 +1,7 @@
+D2Coding
+Copyright (c) 2015, NAVER Corporation (https://www.navercorp.com), with Reserved Font Name D2Coding.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+License: https://openfontlicense.org
+Source: https://github.com/naver/d2codingfont (npm @kfonts/d2coding 0.2.0)
+The file here is a subset (KS X 1001 Hangul, Latin, box drawing).

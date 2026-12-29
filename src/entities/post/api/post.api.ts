@@ -2,10 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { PostMeta, Post } from '../model/post.types';
-import {
-  calculateReadingTime,
-  calculateContentLength,
-} from '@/shared/lib/content-utils';
+import { calculateReadingTime, calculateContentLength } from '@/shared/lib/content-utils';
 
 const postsDirectory = path.join(process.cwd(), 'src/content/posts');
 
@@ -38,7 +35,8 @@ export const getAllPosts = (): PostMeta[] => {
     return {
       slug,
       title: data.title || slug,
-      date: data.date || new Date().toISOString(),
+      date: new Date(data.date).toISOString().slice(0, 10),
+      kind: data.kind || '화면',
       tags: data.tags || [],
       excerpt: data.excerpt || '',
       readingTime,
@@ -50,6 +48,7 @@ export const getAllPosts = (): PostMeta[] => {
 };
 
 export const getPostBySlug = (slug: string): Post | null => {
+  if (!getPostSlugs().includes(slug)) return null;
   try {
     const fullPath = path.join(postsDirectory, `${slug}.mdx`);
     const fileContents = fs.readFileSync(fullPath, 'utf8');
@@ -61,7 +60,8 @@ export const getPostBySlug = (slug: string): Post | null => {
     return {
       slug,
       title: data.title || slug,
-      date: data.date || new Date().toISOString(),
+      date: new Date(data.date).toISOString().slice(0, 10),
+      kind: data.kind || '화면',
       tags: data.tags || [],
       excerpt: data.excerpt || '',
       readingTime,

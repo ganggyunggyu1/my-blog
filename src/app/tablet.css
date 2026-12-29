@@ -1,0 +1,76 @@
+
+@media (min-width:821px) and (max-width:1240px){
+  :root{--side:248px;--pad:40px;--gap:48px}
+  .intro h1{font-size:132px}
+  .pick b{font-size:20px}
+  .io{grid-template-columns:minmax(0,1fr) 420px}
+  .gg .a,.gg .b{font-size:30px}
+  .tiny a{grid-template-columns:220px minmax(0,1fr) minmax(0,1fr) auto}
+  .jobs li{grid-template-columns:var(--side) 200px minmax(0,1fr)}
+}
+@media (max-width:820px){
+  :root{--pad:20px;--d:14px}
+  body{font-size:16px}
+  .top{height:60px}
+  .top nav{gap:0;margin-right:-10px}
+  .top nav a{padding:0 9px;flex:none}
+  .top .me{gap:9px}
+  .mark{width:24px;height:24px}
+  .intro{display:block;padding:14px 0 18px}
+  .intro h1{font-size:96px;margin-left:-5px}
+  .intro .role{font-size:20px;margin-top:10px}
+  .intro .say{font-size:16px;line-height:1.6;margin-top:2px}
+  .intro .say span{display:none}
+  .intro>div{padding:0}
+  .stair,.stair.pickable{display:block;min-height:0}
+  .stair .in{padding:10px 0 0}
+  .stair .in{margin-right:calc(var(--d)*3)}
+  .pick{display:grid;grid-template-columns:1fr 1fr;margin-top:2px}
+  .pick button{display:block;min-height:58px;padding:6px 0 7px}
+  .pick b{font-size:18px;display:block;line-height:1.4}
+  .pick span{font-size:14px;display:block;line-height:1.4}
+  .stair .in{border-right:var(--stroke) solid var(--rule);padding-bottom:14px;padding-right:12px}
+  .run{display:block}
+  .step{margin:0 calc(var(--d)*(3 - var(--i))) 0 calc(var(--d)*var(--i));padding:10px 14px 16px 0;border-right:var(--stroke) solid var(--rule)}
+  .step::before,.step.end::before{display:none}
+  .step h2,.step h3{font-size:20px}
+  .step .body{margin-top:4px;font-size:16px;line-height:1.6}
+  .step .body strong{font-size:17px;margin-bottom:0}
+  .step .who{display:inline;margin-right:6px}
+  .step .talk+.talk,.step .bare,.step .post+.eg,.step .long{display:none}
+  .step .post{display:block}
+  .step .body strong{font-size:18px;margin-bottom:4px}
+  .step img{margin-top:10px}
+  .step.end{border-right:0;padding:12px 16px 16px}
+  .step .body strong{text-wrap:balance}
+  .step.end img{margin:12px -16px -16px;width:calc(100% + 32px)}
+  .about{display:none}
+  .about.m{display:block;margin-top:20px;padding:0}
+  .sec{margin-top:80px}
+  .sec>h2{font-size:28px;padding-bottom:12px}
+  .row{display:block;padding:24px 0 30px}
+  .row>:first-child{padding:0}
+  .row figure{margin-top:18px}
+  .work h3{font-size:23px}
+  .duo{grid-template-columns:1fr;gap:12px}
+  .lead-shot{aspect-ratio:4/3}
+  .fit-l img{object-position:left top}
+  .pair{grid-template-columns:1fr;gap:36px;padding:24px 0 30px}
+  .jobs li{display:block;padding:14px 0}
+  .jobs time,.jobs b{display:block}
+  .lines a{grid-template-columns:1fr;padding:13px 0}
+  .lines b{font-size:17px;padding:0}
+  .lines a time,.lines a i{font-size:15px}
+}
+@media (min-width:821px) and (max-width:1140px){
+  .io{grid-template-columns:minmax(0,1fr) 39%;gap:24px}
+  .gg .a,.gg .b{font-size:clamp(22px,2.65vw,30px)}
+  .gg .a::after{width:28px;height:36px;margin:18px 0 -18px 10px}
+}
+@media (min-width:821px) and (max-width:920px){
+  .close .mail{font-size:7.3vw}
+}
+@media (min-width:1241px) and (max-width:1310px){
+  .io{grid-template-columns:minmax(0,1fr) 41%}
+  .gg .a,.gg .b{font-size:34px}
+}

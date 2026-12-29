@@ -1,71 +1,48 @@
 'use client';
-
-import { useEffect, useState } from 'react';
-
-interface Heading {
-  id: string;
-  text: string;
-  level: number;
-}
-
-export const TableOfContents = () => {
-  const [headings, setHeadings] = useState<Heading[]>([]);
-  const [activeId, setActiveId] = useState<string>('');
-
+import { useState, useEffect, useRef } from 'react';
+export type Heading = { id: string; text: string };
+export const TableOfContents = ({ items }: { items: Heading[] }) => {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [active, setActive] = useState(0);
   useEffect(() => {
-    const elements = document.querySelectorAll('.prose h2, .prose h3');
-    const headingData: Heading[] = Array.from(elements).map((elem, index) => ({
-      id: elem.id || `heading-${index}`,
-      text: elem.textContent || '',
-      level: parseInt(elem.tagName[1]),
-    }));
-
-    setHeadings(headingData);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
-      },
-      { rootMargin: '-80px 0px -80% 0px' }
-    );
-
-    elements.forEach((elem) => observer.observe(elem));
-
-    return () => observer.disconnect();
-  }, []);
-
-  if (headings.length === 0) return null;
-
+    const media = matchMedia('(min-width:821px)');
+    const fit = () => {
+      if (ref.current) ref.current.open = media.matches;
+    };
+    const headings = items.map(({ id }) => document.getElementById(id));
+    const mark = () => {
+      let index = 0;
+      headings.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top < 160) index = i;
+      });
+      setActive(index);
+    };
+    fit();
+    mark();
+    media.addEventListener('change', fit);
+    window.addEventListener('scroll', mark, { passive: true });
+    return () => {
+      media.removeEventListener('change', fit);
+      window.removeEventListener('scroll', mark);
+    };
+  }, [items]);
   return (
-    <nav className="hidden xl:block fixed right-8 top-32 w-64 max-h-[calc(100vh-10rem)] overflow-y-auto">
-      <h3 className="font-bold mb-4 text-sm opacity-70">목차</h3>
-      <ul className="space-y-2 text-sm">
-        {headings.map(({ id, text, level }, index) => (
-          <li key={`${id}-${index}`} style={{ paddingLeft: `${(level - 2) * 1}rem` }}>
-            <a
-              href={`#${id}`}
-              className={`block py-1 transition-all hover:text-[var(--accent)] ${
-                activeId === id
-                  ? 'text-[var(--accent)] font-semibold border-l-2 border-[var(--accent)] pl-2'
-                  : 'opacity-70 hover:opacity-100'
-              }`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(id)?.scrollIntoView({
-                  behavior: 'smooth',
-                  block: 'start',
-                });
-              }}
-            >
-              {text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <aside className="toc">
+      {items.length > 0 && (
+        <div>
+          <details open ref={ref}>
+            <summary>목차</summary>
+            <b>목차</b>
+            <nav aria-label="목차">
+              {items.map(({ id, text }, i) => (
+                <a key={id} href={'#' + id} aria-current={active === i ? 'true' : undefined}>
+                  {text}
+                </a>
+              ))}
+            </nav>
+          </details>
+        </div>
+      )}
+    </aside>
   );
 };

@@ -1,4 +1,12 @@
 export interface PortfolioMeta {
+  kind?: string;
+  name?: string;
+  input?: string;
+  output?: string;
+  month?: string;
+  cover?: string;
+  order?: number;
+  draft?: boolean;
   slug: string;
   title: string;
   description: string;

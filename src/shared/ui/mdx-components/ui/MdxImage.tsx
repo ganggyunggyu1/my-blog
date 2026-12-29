@@ -26,14 +26,7 @@ export const MdxImage = ({ src, alt, className }: MdxImageProps) => {
         alt={imageAlt}
         width={800}
         height={600}
-        className={cn(
-          'rounded-lg',
-          'my-8',
-          'cursor-pointer',
-          'hover:opacity-90',
-          'transition-opacity',
-          className
-        )}
+        className={cn('my-8', 'cursor-pointer', 'hover:opacity-90', 'transition-opacity', className)}
         style={{ maxWidth: '100%', height: 'auto' }}
         onClick={handleOpen}
       />
@@ -47,7 +40,7 @@ export const MdxImage = ({ src, alt, className }: MdxImageProps) => {
             'flex',
             'items-center',
             'justify-center',
-            'p-4'
+            'p-4',
           )}
           onClick={handleClose}
         >
@@ -57,7 +50,6 @@ export const MdxImage = ({ src, alt, className }: MdxImageProps) => {
               alt={imageAlt}
               width={1920}
               height={1080}
-              className={cn('rounded-lg')}
               style={{
                 maxWidth: '100%',
                 maxHeight: '90vh',
@@ -74,15 +66,15 @@ export const MdxImage = ({ src, alt, className }: MdxImageProps) => {
                 'bg-black/50',
                 'hover:bg-black/70',
                 'rounded-full',
-                'w-10',
-                'h-10',
+                'w-11',
+                'h-11',
                 'flex',
                 'items-center',
                 'justify-center',
-                'transition-colors'
+                'transition-colors',
               )}
               onClick={handleClose}
-              aria-label="Close"
+              aria-label="닫기"
             >
               ✕
             </button>

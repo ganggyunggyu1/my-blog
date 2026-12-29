@@ -1,4 +1,5 @@
 export interface PostMeta {
+  kind: string;
   slug: string;
   title: string;
   date: string;
