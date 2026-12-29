@@ -23,8 +23,8 @@
 .prose h3{font-size:22px;line-height:1.5;font-weight:600;letter-spacing:-.02em;margin-top:44px}
 .prose h2+h3{margin-top:22px}
 .prose>:first-child{margin-top:0}
-.prose li>a:only-child{display:inline-flex;align-items:center;min-height:44px}
-.prose a{text-underline-offset:5px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.prose a{text-decoration-line:underline;text-underline-offset:5px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+.prose blockquote{border-left:2px solid var(--line);padding-left:16px;color:var(--muted)}
 .prose a:hover{background:var(--pen);color:var(--on-pen)}
 .prose strong{font-weight:600}
 .prose ul{padding-left:20px;list-style:disc}

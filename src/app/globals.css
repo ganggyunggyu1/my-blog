@@ -12,7 +12,8 @@ body{--background:var(--paper);--foreground:var(--ink);--card:var(--wash);--bord
 .step:nth-child(3){--i:3}
 .code .string,.code .number{color:var(--code-str)}
 .code .comment{color:var(--muted)}
-.prose table{display:block;overflow:auto}
+.prose th,.prose td{overflow-wrap:normal}
+.prose .scroll{overflow-x:auto}
 .prose img{background:var(--wash)}
-.prose a:only-child{display:inline-flex;min-height:44px;align-items:center}
+.prose a:only-child{padding-block:.6em;background-clip:content-box}
 .prose{overflow-wrap:anywhere}

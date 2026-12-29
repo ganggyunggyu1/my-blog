@@ -40,23 +40,23 @@ excerpt: 프롬프트 엔지니어링의 기본 개념과 실전 팁을 통해 A
 
 ```python
 def create_prompt(context, goal, style, tone, audience, response_format):
- return f"""
- 맥락: {context}
- 목표: {goal}
- 스타일: {style}
- 톤: {tone}
- 청중: {audience}
- 응답 형식: {response_format}
- """
+    return f"""
+    맥락: {context}
+    목표: {goal}
+    스타일: {style}
+    톤: {tone}
+    청중: {audience}
+    응답 형식: {response_format}
+    """
 
 # 사용 예
 prompt = create_prompt(
- context="웹 개발 프로젝트",
- goal="React 컴포넌트 설명",
- style="단계별 가이드",
- tone="친근한",
- audience="초보자",
- response_format="번호 매긴 리스트"
+    context="웹 개발 프로젝트",
+    goal="React 컴포넌트 설명",
+    style="단계별 가이드",
+    tone="친근한",
+    audience="초보자",
+    response_format="번호 매긴 리스트"
 )
 print(prompt)
 ```
@@ -137,7 +137,7 @@ function hello() {
 
 ## 3. 고급 기법: 체인 오브 소트(Chain of Thought)와 롤 플레잉
 
-프롬프트 엔지니어링의 고급 단계로, **체인 오브 소트(CoT)**와 **롤 플레잉**을 들 수 있어요. CoT는 AI에게 "단계적으로 생각해봐"라고 지시해 복잡한 추론을 돕습니다. 예: "이 문제를 풀 때, 먼저 가정을 세우고, 다음으로 증거를 나열한 후 결론을 도출해."
+프롬프트 엔지니어링의 고급 단계로, **체인 오브 소트**(CoT)와 **롤 플레잉**을 들 수 있어요. CoT는 AI에게 "단계적으로 생각해봐"라고 지시해 복잡한 추론을 돕습니다. 예: "이 문제를 풀 때, 먼저 가정을 세우고, 다음으로 증거를 나열한 후 결론을 도출해."
 
 롤 플레잉은 "너는 역사학자야"처럼 역할을 부여해 전문성을 더하죠. [Medium의 가이드](https://medium.com/@minji.sql/prompt-%ED%99%9C%EC%9A%A9%ED%8E%B8-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81-%EC%9E%91%EC%84%B1%EA%B0%80%EC%9D%B4%EB%93%9C-%ED%8C%81%EA%B3%BC-%EC%A3%BC%EC%9D%98%EC%82%AC%ED%95%AD-%EC%98%88%EC%8B%9C-0357f81bc969)에서 예시를 보면, 이런 기법으로 할루시네이션(환각 현상)을 줄일 수 있습니다.
 
@@ -166,11 +166,11 @@ from openai import OpenAI
 client = OpenAI(api_key="your-api-key")
 
 response = client.chat.completions.create(
- model="gpt-4o",
- messages=[
- {"role": "system", "content": "프롬프트 엔지니어링 전문가로서, 기술 블로그 포스트를 작성해. 구조: 제목, 소개, 섹션 1-3, 결론."},
- {"role": "user", "content": "주제: 프롬프트 엔지니어링 기초. 1000자 정도로."}
- ]
+    model="gpt-4o",
+    messages=[
+        {"role": "system", "content": "프롬프트 엔지니어링 전문가로서, 기술 블로그 포스트를 작성해. 구조: 제목, 소개, 섹션 1-3, 결론."},
+        {"role": "user", "content": "주제: 프롬프트 엔지니어링 기초. 1000자 정도로."}
+    ]
 )
 
 print(response.choices[0].message.content)

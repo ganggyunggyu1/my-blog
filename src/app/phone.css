@@ -41,6 +41,7 @@
   .meta div{display:contents}
   .meta dt{line-height:1.7}
   .meta dd{padding:0}
+  .meta dd .go{margin-top:-9px}
   .toc{padding:0}
   .toc div{position:static;max-height:none}
   .toc b{display:none}
@@ -53,13 +54,12 @@
   .prose h2{font-size:25px;margin-top:56px}
   .prose h3{font-size:20px;margin-top:36px}
   .code{margin-left:-20px;margin-right:-20px}
-  .code pre{font-size:14px}
+  .code pre{font-size:14px;white-space:pre-wrap}
   .flow li{margin:0 calc((4 - var(--i))*12px) 0 calc(var(--i)*12px);padding:10px 14px 16px 0;min-height:0}
   .flow li:last-child{padding:12px 16px 14px}
   .from-to{font-size:31px}
   .next{display:block;margin-top:72px}
   .next b{font-size:23px;display:block}
-  .prose .scroll{overflow-x:auto}
   .lost{padding-top:20px}
   .lost h1{font-size:42px;margin-bottom:22px}
   .lost .in b{font-size:19px}

@@ -18,7 +18,7 @@ export const MdxPre = ({ children, className }: React.ComponentPropsWithoutRef<'
   return (
     <div className="code">
       <div className="cap">
-        <span>{lang || '그림'}</span>
+        <span>{lang || '글'}</span>
         {lang && (
           <button type="button" aria-live="polite" onClick={copy}>
             {label}

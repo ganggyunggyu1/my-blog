@@ -25,6 +25,10 @@
 .gg .b{grid-column:2;grid-row:2;margin:4px 0 0 calc(var(--stroke)*-1);white-space:nowrap}
 .gg .b .pen{margin:0;padding:.06em .26em .1em}
 .gg a:hover .pen{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+@media (min-width:821px){
+  .gg :is(a,.static){grid-template-columns:auto minmax(0,1fr)}
+  .gg .b{white-space:normal;text-wrap:balance}
+}
 .io p.d{margin-top:20px;font-size:16px;max-width:560px}
 .io p.small{margin-top:8px}
 .tiny{margin-top:72px}

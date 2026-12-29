@@ -72,18 +72,18 @@ export default TodoApp;
 ```python
 # AI 에이전트에게: "이 함수를 테스트하고 버그를 수정해"
 def calculate_sum(numbers):
- return sum(numbers)
+    return sum(numbers)
 
 # 에이전트가 자동으로 테스트 코드 생성
 import unittest
 
 class TestSum(unittest.TestCase):
- def test_sum(self):
- self.assertEqual(calculate_sum([1, 2, 3]), 6)
- self.assertEqual(calculate_sum([]), 0)
+    def test_sum(self):
+        self.assertEqual(calculate_sum([1, 2, 3]), 6)
+        self.assertEqual(calculate_sum([]), 0)
 
 if __name__ == '__main__':
- unittest.main()
+    unittest.main()
 ```
 
 [WikiDocs](https://wikidocs.net/278881)에서 에이전트를 "최소한의 감독으로 코딩 작업을 수행하는 AI 보조 도구"로 정의합니다.

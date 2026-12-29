@@ -31,12 +31,12 @@ excerpt: DFS는 재귀의 다른 얼굴. 콜스택과 명시적 스택로 원리
 ```python
 # Python
 graph = {
- "A": ["B", "C"],
- "B": ["D", "E"],
- "C": ["F"],
- "D": [],
- "E": ["F"],
- "F": []
+    "A": ["B", "C"],
+    "B": ["D", "E"],
+    "C": ["F"],
+    "D": [],
+    "E": ["F"],
+    "F": []
 }
 ```
 
@@ -56,13 +56,13 @@ const graph = {
 
 ```python
 def dfs_recursive(g, start, visited=None):
- if visited is None:
- visited = set()
- visited.add(start)
- for nei in g[start]:
- if nei not in visited:
- dfs_recursive(g, nei, visited)
- return visited
+    if visited is None:
+        visited = set()
+    visited.add(start)
+    for nei in g[start]:
+        if nei not in visited:
+            dfs_recursive(g, nei, visited)
+    return visited
 
 print(dfs_recursive(graph, "A")) # {'A','B','D','E','F','C'} (순서는 구현/데이터에 따라 달라질 수 있음)
 ```
@@ -71,18 +71,18 @@ print(dfs_recursive(graph, "A")) # {'A','B','D','E','F','C'} (순서는 구현/�
 
 ```python
 def dfs_iter(g, start):
- visited = set()
- stack = [start]
- while stack:
- node = stack.pop()
- if node in visited:
- continue
- visited.add(node)
- # 재귀와 유사한 방문 순서를 원하면 역순으로 push
- for nei in reversed(g[node]):
- if nei not in visited:
- stack.append(nei)
- return visited
+    visited = set()
+    stack = [start]
+    while stack:
+        node = stack.pop()
+        if node in visited:
+            continue
+        visited.add(node)
+        # 재귀와 유사한 방문 순서를 원하면 역순으로 push
+        for nei in reversed(g[node]):
+            if nei not in visited:
+                stack.append(nei)
+    return visited
 
 print(dfs_iter(graph, "A"))
 ```
@@ -137,32 +137,32 @@ console.log(dfsIter(graph, 'A'));
 
 ```python
 class Node:
- def __init__(self, val, left=None, right=None):
- self.val, self.left, self.right = val, left, right
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
 
 root = Node(1, Node(2, Node(4), Node(5)), Node(3))
 
 def preorder(root):
- res = []
- def go(n):
- if not n: return
- res.append(n.val) # 전위: 방문 → 좌 → 우
- go(n.left); go(n.right)
- go(root); return res
+    res = []
+    def go(n):
+        if not n: return
+        res.append(n.val) # 전위: 방문 → 좌 → 우
+        go(n.left); go(n.right)
+    go(root); return res
 
 def inorder(root):
- res = []
- def go(n):
- if not n: return
- go(n.left); res.append(n.val); go(n.right) # 중위: 좌 → 방문 → 우
- go(root); return res
+    res = []
+    def go(n):
+        if not n: return
+        go(n.left); res.append(n.val); go(n.right) # 중위: 좌 → 방문 → 우
+    go(root); return res
 
 def postorder(root):
- res = []
- def go(n):
- if not n: return
- go(n.left); go(n.right); res.append(n.val) # 후위: 좌 → 우 → 방문
- go(root); return res
+    res = []
+    def go(n):
+        if not n: return
+        go(n.left); go(n.right); res.append(n.val) # 후위: 좌 → 우 → 방문
+    go(root); return res
 
 print(preorder(root), inorder(root), postorder(root))
 ```

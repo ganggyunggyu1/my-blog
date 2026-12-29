@@ -28,27 +28,27 @@ from collections import deque
 from typing import Dict, List, Hashable
 
 def bfs(adj: Dict[Hashable, List[Hashable]], start) -> Dict[Hashable, int]:
- q = deque([start])
- visited = {start}
- dist = {start: 0}
+    q = deque([start])
+    visited = {start}
+    dist = {start: 0}
 
- while q:
- u = q.popleft()
- for v in adj.get(u, []):
- if v not in visited:
- visited.add(v)
- dist[v] = dist[u] + 1
- q.append(v)
- return dist
+    while q:
+        u = q.popleft()
+        for v in adj.get(u, []):
+            if v not in visited:
+                visited.add(v)
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist
 
 # 예시 그래프
 adj = {
- "A": ["B", "C"],
- "B": ["D"],
- "C": ["D", "E"],
- "D": ["F"],
- "E": [],
- "F": []
+    "A": ["B", "C"],
+    "B": ["D"],
+    "C": ["D", "E"],
+    "D": ["F"],
+    "E": [],
+    "F": []
 }
 print(bfs(adj, "A")) # {'A':0,'B':1,'C':1,'D':2,'E':2,'F':3}
 ```
@@ -104,28 +104,28 @@ from collections import deque
 from typing import List
 
 def shortest_path_grid(grid: List[List[int]], sr: int, sc: int, tr: int, tc: int) -> int:
- R, C = len(grid), len(grid[0])
- dist = [[-1]*C for _ in range(R)]
- q = deque([(sr, sc)])
- dist[sr][sc] = 0
- DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
+    R, C = len(grid), len(grid[0])
+    dist = [[-1]*C for _ in range(R)]
+    q = deque([(sr, sc)])
+    dist[sr][sc] = 0
+    DIRS = [(1,0),(-1,0),(0,1),(0,-1)]
 
- while q:
- r, c = q.popleft()
- if (r, c) == (tr, tc):
- break
- for dr, dc in DIRS:
- nr, nc = r+dr, c+dc
- if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 0 and dist[nr][nc] == -1:
- dist[nr][nc] = dist[r][c] + 1
- q.append((nr, nc))
- return dist[tr][tc]
+    while q:
+        r, c = q.popleft()
+        if (r, c) == (tr, tc):
+            break
+        for dr, dc in DIRS:
+            nr, nc = r+dr, c+dc
+            if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] == 0 and dist[nr][nc] == -1:
+                dist[nr][nc] = dist[r][c] + 1
+                q.append((nr, nc))
+    return dist[tr][tc]
 
 grid = [
- [0,0,1,0],
- [0,0,0,0],
- [1,0,1,0],
- [0,0,0,0],
+    [0,0,1,0],
+    [0,0,0,0],
+    [1,0,1,0],
+    [0,0,0,0],
 ]
 print(shortest_path_grid(grid, 0, 0, 3, 3))
 ```

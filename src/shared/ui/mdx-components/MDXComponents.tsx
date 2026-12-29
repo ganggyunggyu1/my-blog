@@ -17,4 +17,9 @@ const Flow = ({ steps }: { steps: string }) => (
     </ol>
   </div>
 );
-export const MDXComponents = { img: MdxImage, pre: MdxPre, Clip, Flow, Shot };
+const Table = (props: React.ComponentPropsWithoutRef<'table'>) => (
+  <div className="scroll">
+    <table {...props} />
+  </div>
+);
+export const MDXComponents = { img: MdxImage, pre: MdxPre, table: Table, Clip, Flow, Shot };
