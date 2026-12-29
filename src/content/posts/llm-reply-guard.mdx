@@ -6,12 +6,12 @@ tags: [OpenRouter, TypeScript, LLM]
 excerpt: 무료 모델은 요청이 성공했다고 해도 답이 아닌 글을 돌려주곤 해요. 상태 코드 다음에 내용까지 검사해야 했어요.
 ---
 
-[사라도령](/portfolio/sara-chat-bot)은 제주 설화 속 인물에게 말을 걸면 목소리로 답해요. 비용을 아끼려고 OpenRouter의 무료 모델을 써요. 무료 모델을 자동으로 골라 주는 `openrouter/free`로 시험하다가 네 번 중 두 번은 답 대신 `User Safety: safe`를 받았어요. 답 자리에 오는 엉뚱한 글은 이것만이 아니었어요.
+[사라도령](/portfolio/sara-chat-bot)은 제주 설화 속 인물에게 말을 걸면 목소리로 답해요. 글 모델로 대답하는 방식에서는 OpenRouter의 무료 모델을 써요. 무료 모델을 자동으로 골라 주는 `openrouter/free`로 시험하다가 네 번 중 두 번은 답 대신 `User Safety: safe`를 받았어요. 이상한 응답은 이것만이 아니었어요.
 
 - `User Safety: safe` (답을 검사하는 분류기의 판정)
-- `Upstream error from ... overloaded` (공급자 오류 문장)
+- 답 칸은 비어 있고 `Upstream error from Nvidia` 오류만 실린 응답
 - `Okay, the user is asking about ...` (모델의 혼잣말)
-- `<think>...</think>`가 붙은 생각 과정
+- `Here's a thinking process: ...` (분석 과정을 그대로 적은 글)
 - "없는 이야기는 지어내지 않으니" 처럼 지침이 새어 나온 말
 
 사라도령은 답을 음성으로 읽어요. 이대로 읽으면 제주 도령이 갑자기 영어로 혼잣말을 해요.
