@@ -34,7 +34,8 @@ test('draft previews and working links', () => {
   const list = read('out/portfolio.html');
   assert.match(list, /하우스 헌터/);
   assert.match(list, /라스트리/);
-  assert.match(list, /href="https:\/\/ply-browser.vercel.app"/);
-  assert.match(read('out/portfolio/blog-analyzer.html'), /다붓과 바이로/);
+  assert.match(list, /href="\/portfolio\/ply"/);
+  assert.match(read('out/portfolio/ply.html'), /href="https:\/\/ply-browser.vercel.app"/);
+  assert.match(read('out/portfolio/blog-analyzer.html'), /다붓과 <a href="\/portfolio\/viro">바이로<\/a>/);
   assert.match(read('out/portfolio/blog-cron-bot.html'), /class="flow"/);
 });
