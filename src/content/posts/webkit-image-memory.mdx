@@ -1,0 +1,64 @@
+---
+kind: 화면
+title: 그림을 계속 바꿔 끼우는 화면의 메모리 4.2GB를 132MB로
+date: 2026-12-29
+tags: [Canvas, WebKit, JavaScript, Swift]
+excerpt: 에이전트 화면의 그림이 몇 초마다 바뀌자 macOS 앱 메모리가 4.2GB까지 올라갔어요. 그림을 요소가 아니라 캔버스에 덮어 그렸어요.
+---
+
+여러 AI 에이전트의 작업을 한 화면에서 보는 [작업 화면](/portfolio/agent-canvas)은 새 그림이 계속 들어와요. 처음에는 `img` 요소의 주소를 새 그림으로 바꿔 끼웠어요. 웹 화면을 담은 macOS 앱을 켜 두면 WebKit이 지나간 그림을 메모리에 계속 쌓았고, 4.2GB까지 갔어요.
+
+## 칸마다 캔버스 한 장에 덮어 그리기
+
+그림 요소를 늘리지 않고, 칸마다 `canvas` 하나를 두고 그 위에 다음 그림을 덮어 그려요. 푼 그림은 그리자마자 `close()`로 놓아줘요.
+
+```javascript
+const showFrame = async (box, src) => {
+  const turn = (box.turn = (box.turn || 0) + 1);
+  const canvas = box.img;
+
+  const response = await fetch(src);
+  if (!response.ok || turn !== box.turn) return;
+  const blob = await response.blob();
+  const map = await createImageBitmap(blob);
+
+  if (turn === box.turn) {
+    const resized = canvas.width !== map.width
+      || canvas.height !== map.height;
+    if (resized) {
+      canvas.width = map.width;
+      canvas.height = map.height;
+    }
+    canvas.getContext('2d').drawImage(map, 0, 0);
+  }
+  map.close();
+};
+```
+
+`turn`은 받아 오는 동안 더 새 그림이 왔는지 보는 번호예요. 늦게 도착한 옛 그림이 새 그림을 덮지 않아요. 폭과 높이는 바뀔 때만 넣어요. 넣을 때마다 캔버스가 새로 잡히거든요.
+
+## 버릴 때는 폭부터 0으로
+
+캔버스는 화면에서 떼어 내도 한동안 그림을 쥐고 있어요. 칸을 지우기 전에 폭을 0으로 바꾸면 바로 비워요.
+
+```javascript
+const wipe = (node) => {
+  const canvases = node.querySelectorAll('canvas');
+  for (const c of canvases) c.width = 0;
+};
+```
+
+## 그래도 넘치면 조용할 때 새로 읽기
+
+앱이 1분마다 웹 프로세스의 크기를 살펴봐요. 900MB를 넘었고 마지막 마우스·키보드 입력에서 60초가 지났을 때만 화면을 새로 읽어요. 보고 있는 중에 화면이 깜빡이면 안 되니까요. 새로 읽으면 그 탭의 되감기 기록이 사라지는 것이 대가예요.
+
+```swift
+guard footprint(pid) > 900_000_000,
+  Date().timeIntervalSince(self.touched) > 60
+else { return }
+self.web.reload()
+```
+
+## 결과
+
+같은 맥에서 확인한 앱 메모리는 고치기 전 4.2GB, 고친 뒤 132MB였어요.
