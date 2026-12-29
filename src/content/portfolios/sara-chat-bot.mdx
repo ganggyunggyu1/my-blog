@@ -43,10 +43,12 @@ order: 5
 Realtime 방식에서는 서버가 알려 주는 재생 시작과 끝에 맞춰 마이크를 껐다 켰어요. 핵심만 추리면 이래요.
 
 ```ts
-if (event.type === 'output_audio_buffer.started') {
+if (event.type ===
+  'output_audio_buffer.started') {
   setInputEnabled(false);
 }
-if (event.type === 'output_audio_buffer.stopped') {
+if (event.type ===
+  'output_audio_buffer.stopped') {
   setInputEnabled(true);
 }
 ```
@@ -57,12 +59,17 @@ if (event.type === 'output_audio_buffer.stopped') {
 const answer = async (text: string) => {
   loop.halt(); // 묻는 동안부터 듣지 않아요
   const success = await chat.send(text);
-  if (!success) { listen(true); return false; }
+  if (!success) {
+    listen(true);
+    return false;
+  }
   void playback.play(lastReply);
   return true;
 };
 
-const playback = createPlayback({ onFinished: () => listen(true) });
+const playback = createPlayback({
+  onFinished: () => listen(true),
+});
 ```
 
 대신 긴 답 중간에 다른 걸 묻고 싶은 사람은 기다려야 해요. 그래서 '말 끊기' 단추를 뒀어요. 누르면 읽던 음성을 버리고 바로 다시 들어요. 맨 위 화면 아래쪽에 있는 그 단추예요.
@@ -78,23 +85,35 @@ const UNUSABLE_REPLIES = [
   /^(user|response)\s+safety\s*:/i,
   /^upstream error\b/i,
   /<\/?think>/i,
-  /(프롬프트|시스템 메시지|지침에 따라|없는 이야기는 지어내지)/,
+  /(프롬프트|시스템 메시지)/,
+  /(지침에 따라|없는 이야기는 지어내지)/,
 ];
 ```
 
 빈 답, 검사 문구, 모델 서비스의 오류 문구, 모델이 속으로 한 생각이나 지침을 그대로 내뱉은 답이 여기서 걸려요. 걸린 답은 실패로 치고 다음 모델에 물어요. 429나 503처럼 잠깐 안 되는 응답도 같은 길로 넘어가요.
 
 ```ts
-for (const model of candidatesFor(options.style)) {
-  const attemptSignal = AbortSignal.any([signal, AbortSignal.timeout(20_000)]);
+const models = candidatesFor(options.style);
+for (const model of models) {
+  const attemptSignal = AbortSignal.any([
+    signal,
+    AbortSignal.timeout(20_000),
+  ]);
   try {
-    const { status, data } = await attempt(model, messages, attemptSignal);
-    if (status < 200 || status >= 300) throw createHttpError(status);
+    const { status, data } = await attempt(
+      model, messages, attemptSignal,
+    );
+    if (status < 200 || status >= 300) {
+      throw createHttpError(status);
+    }
     const text = readCompletion(data);
-    if (!isUsableReply(text)) throw createHttpError(502);
+    if (!isUsableReply(text)) {
+      throw createHttpError(502);
+    }
     return shapeReply(text);
   } catch (error) {
-    // 다시 물어도 되는 오류면 다음 모델로, 아니면 그대로 던져요
+    // 다시 물어도 되는 오류면 다음 모델로
+    // 아니면 그대로 던져요
   }
 }
 ```

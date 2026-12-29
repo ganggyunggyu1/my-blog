@@ -43,7 +43,8 @@ const showFrame = async (box, src) => {
 
 ```javascript
 const wipe = (node) => {
-  const canvases = node.querySelectorAll('canvas');
+  const canvases =
+    node.querySelectorAll('canvas');
   for (const c of canvases) c.width = 0;
 };
 ```

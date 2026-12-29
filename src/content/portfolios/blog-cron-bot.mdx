@@ -50,7 +50,8 @@ demo: "https://blog-cron-bot-production.up.railway.app/landing"
 
 ```typescript
 const queries = new Set(
-  rootKeywords.map(({ keyword }) => getSearchQuery(String(keyword ?? '')))
+  rootKeywords.map(({ keyword }) =>
+    getSearchQuery(String(keyword ?? '')))
 );
 const expectedRowCount = queries.size;
 ```
@@ -62,14 +63,20 @@ const expectedRowCount = queries.size;
 지금은 검색어 다섯 개 이상이 전부 글 0개로 읽히면 시트에 쓰기 전에 멈춰요. 우리 글이 없는 것은 있을 수 있는 일이라, 목록에서 글을 몇 개 읽었는지만 봐요.
 
 ```typescript
-export const assertParseHealth = (counts, minimum = 5) => {
+export const assertParseHealth = (
+  counts, minimum = 5,
+) => {
   let empty = 0;
   for (const count of counts) {
-    if (count > 0) return;            // 하나라도 읽었으면 정상
+    // 하나라도 읽었으면 정상
+    if (count > 0) return;
     if (count === 0) empty += 1;
   }
   if (empty >= minimum) {
-    throw new Error(`파싱 0건 ${empty}/${empty}: 네이버 응답 구조 변경 의심`);
+    throw new Error(
+      `파싱 0건 ${empty}/${empty}: ` +
+        '네이버 응답 구조 변경 의심',
+    );
   }
 };
 ```
