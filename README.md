@@ -1,137 +1,128 @@
 # 개발 블로그 (kkk-blog)
 
-강경규의 개발 블로그와 포트폴리오 글을 담은 사이트다.
+강경규가 만든 것과 만들면서 알게 된 것을 모은 개발 블로그예요. 글은 저장소 안의 MDX 파일이고, 빌드하면 HTML 파일이 돼요.
 
 - 사이트: https://my-blog-ivory-nine.vercel.app
-- 글 원본: `src/content/posts`, `src/content/portfolios`. 앞부분에 `draft: true`를 적은 글은 사이트에 나오지 않는다.
+- 글 원본: [`src/content/posts`](src/content/posts), [`src/content/portfolios`](src/content/portfolios)
 
-## 프로젝트 개요
+## 화면
 
-블로그 글, 포트폴리오 글을 CMS 없이 파일 기반(MDX)으로 관리하려고 만든 개인 기술 블로그다. Notion이나 헤드리스 CMS를 붙이는 대신 `src/content` 아래에 `.mdx` 파일을 커밋하는 방식을 택했고, 빌드 시점에 `fs`로 읽어서 정적 페이지로 뽑아낸다.
+**첫 화면** · ‘키워드 하나’, ‘시트 한 장’처럼 넣을 것을 고르면 무엇이 이어서 일어나는지 계단 모양으로 보여 줘요.
 
-포스트 목록 UI도 평범한 카드 리스트 대신 "책장에 책이 꽂혀 있는" 형태(`Bookshelf`)로 만들어서, 글의 태그로 책 색상을, 글자 수로 책 높이를 계산해 보여준다. 글쓰기용 화면(`/editor`)도 별도로 만들어서 프론트매터 폼을 채우면 MDX 파일을 바로 다운로드할 수 있게 했다 — 정적 export 배포라 서버에 파일을 쓸 수 없어서, 편집기는 브라우저에서 완결되고 결과물을 로컬에 받아 직접 `src/content`에 커밋하는 흐름으로 설계했다.
+![왼쪽에서 넣을 것을 고르고 오른쪽 계단에서 글, 댓글, 답글이 이어지는 첫 화면](shots/home.png)
 
-## 주요 기능
+**글 화면** · 넓은 화면에서는 목차가 왼쪽에 남아 지금 읽는 소제목을 표시해요.
 
-- MDX 기반 포스트/포트폴리오 작성 및 상세 페이지 렌더링 (문법 하이라이팅, 목차, 읽기 진행률 표시)
-- 글자 수·한글 비율 기반 예상 읽기 시간 자동 계산
-- 태그·글자 수 기반으로 책 색상/높이를 계산하는 책장(Bookshelf) 형태의 포스트 목록
-- 프론트매터 입력 폼, 본문 입력 칸, 실시간 미리보기로 구성된 `/editor` MDX 작성 도구 (서버 저장 없이 `.mdx` 파일 다운로드)
-- 다크/라이트 테마 토글, 스크롤 애니메이션, 모바일 반응형 헤더(햄버거 메뉴 + 플로팅 테마 버튼)
+![메모리를 줄인 이야기를 담은 글. 왼쪽에 목차, 본문에 언어 이름과 복사 단추가 있는 코드 상자](shots/post.png)
 
-## 기술 스택
+| 휴대폰 첫 화면 | 휴대폰 글 화면 |
+| --- | --- |
+| ![좁은 화면에서 넣을 것 네 가지를 두 칸으로 놓고 계단을 아래로 쌓은 첫 화면](shots/phone-home.png) | ![좁은 화면에서 목차를 접고 본문을 한 단으로 보여 주는 글 화면](shots/phone-post.png) |
 
-| 영역 | 사용 기술 |
-|---|---|
-| 프레임워크 | Next.js 15 (App Router, Turbopack), React 19 |
-| 언어 | TypeScript 5 |
-| 스타일링 | Tailwind CSS v4 |
-| 콘텐츠 | MDX (`@next/mdx`, `next-mdx-remote`, `gray-matter`, `remark-gfm`, `rehype-prism-plus`, `rehype-slug`) |
-| 상태 관리 | Jotai |
-| 서버 상태 | TanStack Query |
-| 유틸 | `clsx` + `tailwind-merge` (`cn`), `date-fns` |
-| 아키텍처 | FSD (Feature-Sliced Design) |
+## 할 수 있는 일
 
-## 아키텍처 / 폴더 구조
+- **넣을 것 고르기** — 첫 화면에서 네 가지 가운데 하나를 누르거나 화살표 키로 골라요. 움직임 줄이기를 켠 기기에서는 계단이 움직이지 않아요.
+- **찾기** — 글 목록은 화면, 서버, AI 같은 갈래로, ‘만든 것’ 목록은 자동화, 현장, 게임 같은 갈래로 거르고 검색어로 더 좁혀요. 결과가 없으면 ‘전체 보기’ 단추가 나와요.
+- **만든 것 훑기** — 목록에서 ‘무엇을 넣으면 무엇이 나오는지’를 먼저 읽고, 상세 화면에서 기간, 한 일, 기술을 봐요.
+- **읽기** — 목차, 읽는 데 걸리는 시간, 코드 색 입히기와 복사 단추, 눌러서 키우는 그림, 다음 글 링크가 있어요.
+- **밝은 화면과 어두운 화면** — 처음에는 밝은 화면이고 위의 단추로 바꿔요.
+- **없는 주소** — 들어온 주소를 그대로 보여 주고, 첫 화면과 만든 것, 글로 가는 링크를 둬요.
+- **글 쓰기** — `/editor`에서 제목과 태그, 본문을 적고 `.mdx` 파일로 내려받아요. 서버가 없어 파일을 바로 저장할 수 없으니, 받은 파일을 `src/content`에 넣고 커밋해요.
 
-```
-src/
-├── app/                    # Next.js App Router
-│   ├── page.tsx            # 홈 (Hero + Bookshelf + SocialLinks + BlogSection)
-│   ├── posts/               # 포스트 목록/상세
-│   ├── portfolio/           # 포트폴리오 목록/상세
-│   ├── editor/               # 브라우저 완결형 MDX 작성 도구
-│   ├── provider/             # Jotai + TanStack Query + ThemeProvider 조합
-│   └── globals.css
-├── widgets/
-│   └── header/               # 상단 네비게이션 (반응형)
-├── features/
-│   ├── hero-section/         # 홈 히어로/소개
-│   ├── bookshelf/             # 책장형 포스트 목록 (Book, Bookshelf)
-│   ├── post-list/, portfolio-list/, recent-posts/
-│   ├── blog-section/          # 외부 네이버 블로그 링크 카드
-│   ├── social-links/
-│   ├── table-of-contents/
-│   └── mdx-editor/            # /editor 화면의 실제 구현체 (폼, 코드에디터, 미리보기)
-├── entities/
-│   ├── post/                  # post.types, fs 기반 post.api (getAllPosts/getPostBySlug)
-│   └── portfolio/              # portfolio.types, portfolio.api
-├── shared/
-│   ├── lib/                    # cn, content-utils(읽기 시간/글자 수 계산)
-│   ├── hooks/                  # useScrollAnimation
-│   └── ui/                     # theme-toggle, theme-provider, mdx-components, reading-progress, scroll-to-top, typing-animation
-└── content/
-    ├── posts/*.mdx
-    └── portfolios/*.mdx
+## 기술을 고른 까닭
+
+| 쓴 것 | 고른 까닭 |
+| --- | --- |
+| Next.js 15 (App Router, Turbopack), React 19, TypeScript | `output: 'export'`로 주소마다 HTML 파일을 만들어요. 서버를 띄우지 않고 파일만 올리면 돼요. |
+| MDX 파일, `gray-matter`, `next-mdx-remote` | Notion이나 헤드리스 CMS를 붙이지 않고 글과 코드를 한 저장소에서 관리해요. 본문 안에 흐름 그림, 설명 달린 그림, 영상 부품을 넣을 수 있어요. |
+| `remark-gfm` | 표를 쓸 수 있어요. 물결표 하나는 취소선으로 바꾸지 않게 해 둬서 `2025.08 ~ 2026.01` 같은 기간이 그대로 보여요. |
+| `rehype-slug`, `rehype-prism-plus` | 소제목에 주소를 붙여 목차를 만들고 코드에 색을 입혀요. 빌드할 때 끝나는 일이에요. |
+| Tailwind CSS v4, 화면별 CSS | 첫 화면, 목록, 글, 태블릿, 휴대폰 모양을 파일로 나눠 적어요. |
+| `next-themes` | 고른 밝기를 화면 전체에 입혀요. |
+| `next/font/local` | IBM Plex Sans KR과 D2Coding 글꼴 파일을 저장소에 두고 사이트에서 함께 내려줘요. |
+
+## 글이 화면에 나오기까지
+
+```mermaid
+flowchart TD
+    A["src/content/posts의 MDX 파일"] --> B["gray-matter로 앞부분과 본문 나누기"]
+    B --> C{"draft: true인가요?"}
+    C -->|예| D["목록, 주소, 사이트맵에서 빼기"]
+    C -->|아니요| E["next build"]
+    E --> F["목록 화면의 HTML 파일 만들기"]
+    E --> G["next-mdx-remote로 본문 바꾸기"]
+    G --> H["표, 소제목 주소, 목차, 코드 색을 넣은<br/>글 화면의 HTML 파일 만들기"]
+    F --> I["Vercel 주소에서 열기"]
+    H --> I
+    I --> J["목록에서 갈래와 검색어로 거르기"]
 ```
 
-레이어 의존 방향은 `app → widgets → features → entities → shared`를 따르고, 모든 `className` 조합은 `@/shared`의 `cn()`을 통해서 처리한다. import는 `@/*` alias(및 `@/app`, `@/widgets`, `@/features`, `@/entities`, `@/shared` 하위 alias)를 사용한다(`tsconfig.json`).
+## 만들면서 막힌 곳
 
-## 설치 및 실행
+### 목록의 긴 제목이 그림 밑으로 들어갔어요
+
+‘만든 것’ 목록은 넣는 것과 나오는 것을 큰 글씨 두 줄로 쓰고 오른쪽에 그림을 둬요. 뒷줄이 긴 항목은 넓은 화면에서도 글자 끝이 그림 밑으로 들어갔어요. 뒷줄에 `white-space: nowrap`이 걸려 있어서 자리가 모자라도 한 줄로 뻗은 게 원인이었어요. 821px부터는 줄바꿈을 풀고, 칸을 `minmax(0, 1fr)`로 잡아 남은 너비를 넘지 않게 하고, `text-wrap: balance`로 나뉜 줄의 길이를 비슷하게 맞췄어요. 지금은 900, 1100, 1280, 1440px 너비로 열어 봐도 제목과 그림이 겹치지 않아요.
+
+### 문장 속 링크가 있는 줄만 간격이 벌어졌어요
+
+링크를 손가락으로 누르기 쉽게 높이를 44px로 키웠더니, 본문에서 링크가 든 줄만 위아래가 벌어졌어요. 이 규칙은 `a:only-child`에 걸려 있었어요. 링크 혼자 있는 줄만 고를 것 같지만, 이 선택자는 글자는 빼고 요소만 세요. 그래서 문장 가운데에 링크가 하나뿐이어도 걸려서 44px짜리 상자가 됐어요. 링크를 글자 흐름에 그대로 두고 위아래 안쪽 여백(`padding-block: .6em`)만 주도록 고쳤어요. 글자처럼 흐르는 요소의 위아래 여백은 줄 높이를 바꾸지 않아서, 줄 간격은 고르게 돌아오고 누를 수 있는 자리는 넓게 남았어요.
+
+## 켜는 법
+
+Node.js와 pnpm이 필요해요.
 
 ```bash
-# 의존성 설치
 pnpm install
-
-# 개발 서버 실행 (Turbopack)
-pnpm dev
-
-# 프로덕션 빌드 (Turbopack, 정적 export)
-pnpm build
-
-# 빌드 결과물 열어 보기
-npx serve out
-
-# 린트
+pnpm dev                              # 개발 서버
+pnpm build                            # out/ 폴더에 HTML 파일 만들기
+npx serve out                         # 빌드한 결과 열어 보기
+node --test tests/export.test.mjs     # 빌드한 뒤에 실행
 pnpm lint
 ```
 
-`next.config.ts`에 `output: 'export'`가 설정되어 있어 `pnpm build` 결과물은 `out/` 디렉토리에 정적 HTML로 생성된다. 이미지 최적화도 export 모드에서는 동작하지 않아 `images.unoptimized: true`로 꺼둔 상태다.
+`tests/export.test.mjs`는 빌드한 결과를 읽어 글마다 파일, 사이트맵, 목록 링크가 맞는지와 큰 제목이 하나인지 확인해요.
 
-### 포스트/포트폴리오 작성
+정적 파일로 내보내기 때문에 API Route, ISR, 이미지 최적화처럼 서버가 필요한 기능은 쓰지 않아요. 그래서 `next.config.ts`에서 이미지 최적화를 꺼 뒀어요.
 
-1. `/editor` 화면에서 프론트매터를 채우고 본문을 작성한 뒤 다운로드하거나, `src/content/posts/` 또는 `src/content/portfolios/`에 직접 `.mdx` 파일을 추가한다.
-2. 포스트 프론트매터 예시:
+글은 `/editor`에서 내려받거나 `src/content/posts`에 `.mdx` 파일을 직접 만들어 써요.
 
 ```mdx
 ---
-title: 포스트 제목
-date: 2025-01-20
+title: 글 제목
+date: 2026-12-29
+kind: 화면
 tags: [React, Next.js]
-excerpt: 포스트 요약
+excerpt: 글 요약
 ---
 ```
 
-3. 포트폴리오 프론트매터는 `title`, `description`, `date`, `tags` 외에 `period`, `role`, `github`, `demo`, `featured` 필드를 추가로 지원한다(`src/entities/portfolio/model/portfolio.types.ts`).
+`kind`는 화면, 서버, AI, 하드웨어, 알고리즘 가운데 하나예요. 적지 않으면 ‘화면’이 되고, 편집기에는 이 칸이 없어 직접 적어요. `draft: true`를 더하면 그 글은 사이트에 나오지 않아요.
 
-## 트러블슈팅
+‘만든 것’ 글은 `src/content/portfolios`에 넣어요. `title`, `description`, `date`, `tags`에 더해 `period`, `role`, `github`, `demo`를 쓰고, 목록에 보이는 두 줄과 그림, 순서, 갈래는 `input`, `output`, `cover`, `order`, `kind`로 정해요. 필드는 [`portfolio.types.ts`](src/entities/portfolio/model/portfolio.types.ts)에 있어요.
 
-### Tailwind `@import` 순서 때문에 빌드가 깨짐
+## 코드가 있는 곳
 
-`globals.css`에서 Google Fonts `@import`를 Tailwind `@import` 아래에 둔 상태였는데, CSS 스펙상 `@import`는 파일 맨 위에 몰려 있어야 해서 빌드 에러가 났다. Google Fonts import를 Tailwind import보다 위로 옮기고, 없던 404 페이지(`src/app/not-found.tsx`)도 같이 추가해서 정리했다(커밋 `b042c1b`). 지금 `src/app/globals.css:1-3`도 폰트 import 두 줄이 Tailwind import보다 먼저 오는 순서를 유지하고 있다.
+```
+src/
+├── app/                  # 주소별 화면, 사이트맵, 화면별 CSS, 글꼴
+├── widgets/
+│   ├── header/           # 위쪽 메뉴
+│   └── article/          # 글과 만든 것의 상세 화면
+├── features/
+│   ├── stair/            # 첫 화면의 계단과 대표 작업
+│   ├── post-list/        # 글 목록
+│   ├── portfolio-list/   # 만든 것 목록
+│   ├── table-of-contents/
+│   ├── social-links/     # 아래쪽 링크
+│   └── mdx-editor/       # /editor
+├── entities/
+│   ├── post/             # 글 파일 읽기
+│   └── portfolio/        # 만든 것 파일 읽기, 목록 그림
+├── shared/
+│   ├── lib/              # className 합치기, 읽는 시간 계산
+│   └── ui/               # 갈래와 검색, MDX 부품, 밝기 바꾸기
+└── content/              # posts, portfolios
+tests/                    # 빌드 결과 확인
+```
 
-### 외부 블로그 리스트에서 React key 중복 경고
-
-`BlogSection`에서 네이버 블로그 카드를 여러 개 추가했는데 각 항목의 `key`를 `blog.name`(전부 `"Naver Blog"`로 동일)으로 쓰고 있어서 리스트를 늘리자마자 key 중복 경고가 떴다. unique한 `blog.url`을 key로 바꿔서 해결했다(`src/features/blog-section/BlogSection.tsx:63`, 커밋 `3d61728`).
-
-### 타이핑 애니메이션에서 줄바꿈이 무시됨
-
-히어로 섹션의 `TypingAnimation`이 텍스트의 개행 문자를 렌더링하지 못하고 한 줄로 붙어 나왔다. `span`에는 `white-space` 기본값이 `normal`이라 `\n`이 무시되기 때문인데, `whitespace-pre-line` 클래스를 추가해서 줄바꿈이 그대로 표시되도록 고쳤다(`src/shared/ui/typing-animation/TypingAnimation.tsx:27`, 커밋 `c038fe6`).
-
-### 책장 마지막 줄 책들의 툴팁이 화면 밖으로 잘림
-
-`Book` 컴포넌트의 호버 툴팁이 항상 `left-full`(요소 오른쪽)에 뜨도록 고정돼 있어서, 책장 뒤쪽(오른쪽 끝)에 꽂힌 책의 툴팁이 뷰포트를 벗어나 잘렸다. 인덱스 기준으로 앞쪽 5권은 오른쪽에, 그 이후는 왼쪽에 띄우도록 `isRightSide` 분기를 추가했다(`src/features/bookshelf/Book.tsx:50`, `166`, 커밋 `db31159`).
-
-### 포스트 읽기 시간/글자 수 계산 로직 중복
-
-`getAllPosts`와 `getPostBySlug` 두 곳에 읽기 시간·글자 수 계산 로직이 그대로 복사돼 있었다. 영문은 단어 수, 한글은 글자 수 기준으로 따로 가중치를 두는 계산이라 로직이 바뀌면 두 곳을 다 고쳐야 하는 상태였는데, `calculateReadingTime`/`calculateContentLength`로 `src/shared/lib/content-utils.ts`에 뽑아내고 두 함수에서 재사용하도록 정리했다. 동시에 `getPostBySlug`의 `catch` 블록이 에러를 그냥 삼키고 있어서, 개발 환경에서만 `console.error`로 남기도록 방어 로직을 추가했다(`src/entities/post/api/post.api.ts:63`, 커밋 `87bb5c7`).
-
-### Vercel 배포 시 의존성 버전 불일치
-
-`next`, `@next/mdx`, `eslint-config-next`가 `15.5.6`으로 고정돼 있던 상태에서 Vercel 빌드가 실패해 `15.5.19`로 올렸고(커밋 `a748ac3`), 뒤이어 `next-mdx-remote`도 `^5.0.0`에서 `^6.0.0`으로 올리면서 전이 의존성(`unist-util-visit`, `unist-util-remove` 등) 버전을 맞췄다(커밋 `8393905`). 둘 다 로컬에서는 문제가 없었지만 Vercel의 빌드 환경에서만 드러난 문제였다.
-
-## 알려진 제약사항
-
-- `next.config.ts`에 `output: 'export'`가 설정돼 있어 완전한 정적 사이트로 빌드된다. Next.js의 서버 전용 기능(API Route, ISR, 동적 이미지 최적화)은 이 프로젝트에서 쓸 수 없다.
-- `/editor`는 파일시스템에 직접 쓰지 않고 `.mdx` 파일 다운로드까지만 처리한다. 실제로 콘텐츠에 반영하려면 다운로드한 파일을 `src/content/posts/` 또는 `src/content/portfolios/`에 수동으로 넣고 커밋해야 한다.
-- 프로젝트가 현재 유지보수 중단 상태라 의존성(Next.js, MDX 관련 패키지 등)이 최신 버전으로 갱신되지 않는다.
+Feature-Sliced Design을 따라 `app → widgets → features → entities → shared` 방향으로 가져다 써요. 경로는 `@/` 별칭으로 적어요.
