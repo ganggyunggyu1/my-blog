@@ -1,0 +1,66 @@
+---
+kind: AI
+title: "200 OK인데 답 대신 'User Safety: safe'가 돌아왔어요"
+date: 2026-12-29
+tags: [OpenRouter, TypeScript, LLM]
+excerpt: 무료 모델은 요청이 성공했다고 해도 답이 아닌 글을 돌려주곤 해요. 상태 코드 다음에 내용까지 검사해야 했어요.
+---
+
+[사라도령](/portfolio/sara-chat-bot)은 제주 설화 속 인물에게 말을 걸면 목소리로 답해요. 비용을 아끼려고 OpenRouter의 무료 모델을 써요. 무료 모델을 자동으로 골라 주는 `openrouter/free`로 시험하다가 네 번 중 두 번은 답 대신 `User Safety: safe`를 받았어요. 답 자리에 오는 엉뚱한 글은 이것만이 아니었어요.
+
+- `User Safety: safe` (답을 검사하는 분류기의 판정)
+- `Upstream error from ... overloaded` (공급자 오류 문장)
+- `Okay, the user is asking about ...` (모델의 혼잣말)
+- `<think>...</think>`가 붙은 생각 과정
+- "없는 이야기는 지어내지 않으니" 처럼 지침이 새어 나온 말
+
+사라도령은 답을 음성으로 읽어요. 이대로 읽으면 제주 도령이 갑자기 영어로 혼잣말을 해요.
+
+## 상태 코드만 보면 성공이에요
+
+이 글들은 전부 `200 OK`에 담겨 와요. 오류로 잡히지 않으니 다시 시도하는 코드가 돌지 않아요. 그래서 성공한 응답도 읽을 수 있는 답인지 한 번 더 봐요.
+
+```typescript
+const UNUSABLE_REPLIES = [
+  /^(user|response)\s+safety\s*:/i,
+  /^upstream error\b/i,
+  /^(okay|ok),?\s+(so\s+)?the user\b/i,
+  /^here'?s a thinking process/i,
+  /^\d+\.\s+\*\*analy[sz]e/i,
+  /<\/?think>/i,
+  // 지침 문장이 새어 나온 경우
+  /(프롬프트|시스템 메시지)/,
+  /(지침에 따라|없는 이야기는 지어내지)/,
+];
+
+export const isUsableReply = (text: string) => {
+  const value = text.trim();
+  if (!value) return false;
+  return !UNUSABLE_REPLIES.some(
+    (pattern) => pattern.test(value),
+  );
+};
+```
+
+## 걸러진 답은 다음 모델로
+
+검사에서 떨어지면 `502` 오류로 바꿔요. 그러면 원래 있던 대체 흐름이 그대로 다음 모델을 불러요.
+
+```typescript
+if (status < 200 || status >= 300) {
+  throw createHttpError(status);
+}
+const text = readCompletion(data);
+if (!isUsableReply(text)) {
+  throw createHttpError(502);
+}
+return shapeReply(text);
+```
+
+아무 오류나 다음 모델로 넘기지는 않아요. 키가 틀렸거나 잔액이 없는 오류는 모델을 바꿔도 똑같으니 바로 알려요. 404, 429, 503처럼 다른 모델이면 될 수 있는 것만 넘겨요.
+
+모델마다 시간 제한도 따로 걸어요. 하나가 오래 붙잡고 있으면 끊고 다음으로 가요. 음성 대화는 기다리는 시간이 그대로 침묵이 되니까, 모델 순서를 글 대화와 따로 둬요.
+
+## 남긴 것
+
+검사 함수는 글자만 보고 참, 거짓을 돌려주는 순수 함수라 시험이 문장 목록 하나면 돼요. 새로운 모양이 나오면 패턴 하나와 시험 문장 하나만 더해요.
