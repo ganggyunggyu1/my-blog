@@ -6,6 +6,7 @@ const COVERS: Record<string, [number, number, string, string]> = {
   exposure: [1280, 800, '노출지기 소개 화면', ''],
   ply: [1440, 900, 'Ply 소개 화면. 웹에서 할 일, Ply에 말하세요.', ''],
   canvas: [1600, 900, '작업 화면. 여러 에이전트의 작업 칸이 한 화면에 모여 있어요.', ''],
+  nextcut: [1440, 640, '〈내 장례식에 다녀왔습니다〉 4화의 네 장면', ''],
   'kiosk-card': [1080, 810, '작업대 위 카드 배출기와 포토카드', 'photo mid'],
   'sarado-talk': [1500, 1087, '사라도령이 답하는 화면', 'mid'],
   'house-map': [1280, 800, '하우스 헌터 지도 화면', ''],
