@@ -9,6 +9,7 @@
 .meta{display:grid;grid-template-columns:var(--side) 1.1fr 1.3fr auto;padding:20px 0;border-bottom:1px solid var(--line)}
 .meta dt{color:var(--muted);font-size:15px}
 .meta dd{font-size:16px;padding-right:28px}
+.meta .go+.go{margin-left:18px}
 .toc{padding:44px 48px 0 0}
 .toc div{position:sticky;top:32px;max-height:calc(100vh - 64px);overflow:auto}
 .toc b{font-weight:600;font-size:16px;display:block;padding-bottom:6px}
