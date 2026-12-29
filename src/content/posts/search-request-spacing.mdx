@@ -1,0 +1,63 @@
+---
+kind: 서버
+title: 동시에 돌려도 검색 요청은 1초씩 띄우기
+date: 2026-12-29
+tags: [Node.js, TypeScript, 크롤링, Google Sheets]
+excerpt: 병렬로 처리하면서 요청을 먼저 다 보내고 기다려서 출발 간격이 0ms였어요. 출발 순서만 줄 세우고 응답은 기다리지 않게 고쳤어요.
+---
+
+[노출지기](/portfolio/blog-cron-bot)는 시트의 키워드를 네이버에서 찾아 순위를 시트에 적어요. 키워드 여러 개를 함께 처리하는데, 각 작업이 **요청을 보내고 나서** 쉬도록 되어 있었어요. 그러면 첫 요청들은 한꺼번에 나가요. 출발 간격이 0ms였어요.
+
+동시에 처리하는 개수를 제한하는 장치는 있었지만, 그건 '몇 개까지'만 보고 '언제 출발'은 보지 않아요.
+
+## 출발만 줄 세우고 응답은 기다리지 않기
+
+필요한 건 모든 검색 요청의 **출발 시각** 사이를 1초 벌리는 거예요. 응답까지 줄 세우면 병렬 처리가 사라져 버려요.
+
+약속을 하나 이어 붙여 줄을 만들었어요. 핵심만 줄이면 이래요.
+
+```typescript
+let pendingStart = Promise.resolve();
+let previousStart = -Infinity;
+
+const withSearchPermit = (operation) => {
+  const start = pendingStart.then(async () => {
+    await waitForGap(previousStart, 1000);
+    previousStart = performance.now();
+    // 응답을 여기서 기다리지 않아요
+    return { result: operation() };
+  });
+  pendingStart = start.then(
+    () => undefined,
+    () => undefined,
+  );
+  return start.then(({ result }) => result);
+};
+```
+
+`{ result: ... }`로 감싸는 부분이 중요해요. `then` 안에서 약속을 그대로 돌려주면 그 약속이 끝날 때까지 다음 차례가 열리지 않아요. 객체에 담으면 출발한 순간 줄이 다음으로 넘어가요.
+
+여러 프로세스가 함께 돌 때는 중간에 허가를 내주는 프로세스가 있어요. 거기서는 '허가를 준 시각'이 아니라 **작업이 실제로 출발했다고 알려 온 시각**부터 1초를 세요. 허가를 받고 바로 출발하지 못하는 경우가 있어서요. `Ctrl+C`를 누르면 기다리던 순번도 함께 취소돼요.
+
+가짜 시계로 시험하면 고치기 전에는 출발 시각이 `0, 0`이었고, 고친 뒤에는 `0, 1000, 2000`이에요.
+
+## 적은 뒤에 다시 읽기
+
+결과를 시트에 적는 것도 '보냈다'로 끝내지 않아요. 캐시를 버리고 같은 범위를 다시 읽어 칸마다 비교해요. 다르면 몇 행 몇 열이 다른지 알려 주며 멈춰요.
+
+```typescript
+sheet.resetLocalCache(true);
+await sheet.loadCells(range);
+
+const cell = sheet.getCell(row, column);
+const actual = String(
+  cell.formula ?? cell.value ?? '',
+);
+if (actual !== expected) {
+  throw new Error(
+    `재조회 불일치: ${row}행 ${column}열`,
+  );
+}
+```
+
+수식을 적은 칸은 값이 아니라 수식끼리 비교해야 같게 나와요.
