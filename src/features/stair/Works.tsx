@@ -75,6 +75,9 @@ export const Works = () => (
         <p className="small">
           2025.03 ~ 2025.07 코드클립, 2026.12에 개인 작업으로 다시 만들었어요.
         </p>
+        <Link className="go" href="/portfolio/house-hunter">
+          자세히 보기
+        </Link>
       </article>
       <article className="work">
         <div className="shot">
@@ -89,6 +92,9 @@ export const Works = () => (
         <h3>라스트리</h3>
         <p>문 닫기 전에 남은 음식을 예약하는 서비스예요.</p>
         <p className="small">2025.05 ~ 2025.07 코드클립</p>
+        <Link className="go" href="/portfolio/lastly">
+          자세히 보기
+        </Link>
       </article>
     </div>
     <Link className="go more" href="/portfolio">
