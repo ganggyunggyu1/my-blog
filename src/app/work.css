@@ -10,6 +10,7 @@
 .work p{margin-top:10px;font-size:16px}
 .work .small{margin-top:14px;font-size:15px}
 .work .go{margin-top:10px}
+.work .go+.go{margin-left:24px}
 .shot{border:1px solid var(--line);background:var(--wash);overflow:hidden}
 .shot img{width:100%}
 .shot.photo{border:0}

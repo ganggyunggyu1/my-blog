@@ -15,7 +15,10 @@ export const Automation = () => (
         </p>
         <p className="small">2025.08 ~</p>
         <Link className="go" href="/portfolio/blog-analyzer">
-          자세히 보기
+          다붓 자세히 보기
+        </Link>
+        <Link className="go" href="/portfolio/viro">
+          바이로 자세히 보기
         </Link>
       </div>
       <figure>
@@ -40,7 +43,7 @@ export const Automation = () => (
             />
           </div>
         </div>
-        <figcaption>다붓이 쓴 원고와 바이로의 발행 순서예요. 소개 화면에 있는 예시예요.</figcaption>
+        <figcaption>다붓이 쓴 원고와 바이로의 발행 순서예요.</figcaption>
       </figure>
     </article>
     <article className="row work">
@@ -59,7 +62,7 @@ export const Automation = () => (
         <div className="shot">
           <Image loading="lazy" src="/img/exposure.webp" width="1280" height="800" alt="노출지기 소개 화면" />
         </div>
-        <figcaption>노출지기 소개 화면이에요. 결과는 예시예요.</figcaption>
+        <figcaption>노출지기 소개 화면이에요.</figcaption>
       </figure>
     </article>
   </React.Fragment>

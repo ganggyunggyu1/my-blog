@@ -73,7 +73,7 @@ export const Works = () => (
         <h3>하우스 헌터</h3>
         <p>지도를 옮기면 그 동네의 빈집과 빈 땅이 나와요.</p>
         <p className="small">
-          2025.03 ~ 2025.07 코드클립, 2026.12에 개인 작업으로 다시 만들었어요. 매물은 예시예요.
+          2025.03 ~ 2025.07 코드클립, 2026.12에 개인 작업으로 다시 만들었어요.
         </p>
       </article>
       <article className="work">
@@ -83,7 +83,7 @@ export const Works = () => (
             src="/img/lastly.webp"
             width={1128}
             height={780}
-            alt="라스트리 매장 목록과 상품 선택, 결제 화면 예시"
+            alt="라스트리 매장 목록과 상품 선택, 결제 화면"
           />
         </div>
         <h3>라스트리</h3>
