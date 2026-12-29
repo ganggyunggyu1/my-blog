@@ -39,13 +39,17 @@ Electron의 창 하나에 사이드바, 도구 모음, 웹페이지, AI 패널�
 
 ```typescript
 const answer = await askUser(
-  `${host}의 “${label}”을 클릭할까요? 제출·게시 버튼이면 사이트에 반영됩니다.`,
+  `${host}의 “${label}”을 클릭할까요? ` +
+    '제출·게시 버튼이면 사이트에 반영됩니다.',
   ['클릭하기', '취소']
 );
 if (answer !== '클릭하기') return cancelled();
 
 // 묻는 사이에 화면이 바뀌었으면 누르지 않아요
-if (!(await isSameClickTarget(handle, ref, fingerprint))) return changed();
+const same = await isSameClickTarget(
+  handle, ref, fingerprint
+);
+if (!same) return changed();
 await handle.click();
 ```
 
