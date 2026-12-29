@@ -42,10 +42,13 @@ order: 8.5
 컴퓨터용에서는 멀쩡한 머리와 빈 벨트가 웹판에서만 안 그려졌어요. 뼈가 없는 모형도 뼈를 읽는 셰이더를 입는데, WebGL은 비어 있는 뼈 칸에 정수가 없으면 그 모형을 아예 그리지 않아요. 내보낸 페이지가 화면을 열 때 빈칸을 정수 0으로 채우게 했어요.
 
 ```javascript
-const open_ = HTMLCanvasElement.prototype.getContext;
-HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+const proto = HTMLCanvasElement.prototype;
+const open_ = proto.getContext;
+proto.getContext = function (kind, ...rest) {
   const gl = open_.call(this, kind, ...rest);
-  if (gl && kind === 'webgl2') gl.vertexAttribI4ui(10, 0, 0, 0, 0);
+  if (gl && kind === 'webgl2') {
+    gl.vertexAttribI4ui(10, 0, 0, 0, 0);
+  }
   return gl;
 };
 ```

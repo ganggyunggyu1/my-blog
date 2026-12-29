@@ -34,7 +34,9 @@ order: 8.6
 공장 계산은 화면과 분리했어요. 같은 시드와 조작 기록이면 창을 열지 않고 하룻밤을 다시 돌려 결과를 비교할 수 있어요. 숫자를 바꿀 때마다 이렇게 끝까지 돌려 보고 정했어요.
 
 ```sh
-godot --headless --path . --script tests/run_tests.gd -- --group=flow
+godot --headless --path . \
+  --script tests/run_tests.gd \
+  -- --group=flow
 ```
 
 ## 늦기만 했는데 물든 결말이 나왔어요

@@ -2,6 +2,11 @@ import { notFound } from 'next/navigation';
 import { getPortfolioBySlug, getPortfolioSlugs, getAllPortfolios, Cover } from '@/entities/portfolio';
 import { Article } from '@/widgets/article';
 type Props = { params: Promise<{ slug: string }> };
+const CAPTIONS: Record<string, string> = {
+  'kiosk-card': '작업대에서 시험한 모습이에요.',
+  canvas: '에이전트마다 색이 다르고, 오른쪽에 방금 한 일이 쌓여요.',
+  nextcut: '4화 〈조문객〉의 장면들이에요.',
+};
 export const generateStaticParams = () => getPortfolioSlugs().map((slug) => ({ slug }));
 export const generateMetadata = async ({ params }: Props) => {
   const item = getPortfolioBySlug((await params).slug);
@@ -51,11 +56,7 @@ const PortfolioPage = async ({ params }: Props) => {
       {cover && (
         <figure>
           <Cover cover={cover} />
-          <figcaption>
-            {cover === 'kiosk-card'
-              ? '작업대에서 시험한 모습이에요.'
-              : title + ' 화면이에요.'}
-          </figcaption>
+          <figcaption>{CAPTIONS[cover] ?? title + ' 화면이에요.'}</figcaption>
         </figure>
       )}
     </Article>
