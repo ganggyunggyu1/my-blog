@@ -56,7 +56,7 @@ const render = (items: PortfolioMeta[]) => {
   );
 };
 export const PortfolioList = ({ items }: { items: PortfolioMeta[] }) => (
-  <Catalog items={items} kinds={['자동화', 'AI', '웹과 앱', '현장']} label="이름이나 기술로 찾기">
+  <Catalog items={items} kinds={['자동화', 'AI', '웹과 앱', '현장', '게임']} label="이름이나 기술로 찾기">
     {render}
   </Catalog>
 );
