@@ -86,7 +86,7 @@ featured: ${portfolioMetadata.featured}
               onClick={() => setContentType('post')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-all ${
                 contentType === 'post'
-                  ? 'bg-[var(--accent)] text-white'
+                  ? 'bg-[var(--accent)] text-[var(--paper)]'
                   : 'bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20'
               }`}
             >
@@ -97,7 +97,7 @@ featured: ${portfolioMetadata.featured}
               onClick={() => setContentType('portfolio')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-all ${
                 contentType === 'portfolio'
-                  ? 'bg-[var(--accent)] text-white'
+                  ? 'bg-[var(--accent)] text-[var(--paper)]'
                   : 'bg-[var(--accent)]/10 hover:bg-[var(--accent)]/20'
               }`}
             >
@@ -125,7 +125,7 @@ featured: ${portfolioMetadata.featured}
           </button>
           <button
             onClick={handleDownload}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[var(--accent)] text-white hover:opacity-90 transition-opacity"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm bg-[var(--accent)] text-[var(--paper)] hover:opacity-90 transition-opacity"
           >
             <HiDownload className="w-4 h-4" />
             <span className="hidden sm:inline">다운로드</span>

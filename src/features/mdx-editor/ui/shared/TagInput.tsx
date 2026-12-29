@@ -53,7 +53,7 @@ export const TagInput = ({
         />
         <button
           onClick={onAddTag}
-          className="px-3 py-1.5 rounded-lg text-sm bg-[var(--accent)] text-white hover:opacity-90 transition-opacity flex items-center gap-1"
+          className="px-3 py-1.5 rounded-lg text-sm bg-[var(--accent)] text-[var(--paper)] hover:opacity-90 transition-opacity flex items-center gap-1"
         >
           <HiPlus className="w-4 h-4" />
           추가

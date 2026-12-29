@@ -26,7 +26,7 @@ export const MdxImage = ({ src, alt, className }: MdxImageProps) => {
         alt={imageAlt}
         width={800}
         height={600}
-        className={cn('my-8', 'cursor-pointer', 'hover:opacity-90', 'transition-opacity', className)}
+        className={cn('cursor-pointer', 'hover:opacity-90', 'transition-opacity', className)}
         style={{ maxWidth: '100%', height: 'auto' }}
         onClick={handleOpen}
       />
