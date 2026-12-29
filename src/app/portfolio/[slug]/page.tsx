@@ -54,7 +54,7 @@ const PortfolioPage = async ({ params }: Props) => {
           <figcaption>
             {cover === 'kiosk-card'
               ? '작업대에서 시험한 모습이에요.'
-              : title + ' 화면이에요. 내용은 예시예요.'}
+              : title + ' 화면이에요.'}
           </figcaption>
         </figure>
       )}

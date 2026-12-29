@@ -1,5 +1,6 @@
 import { MdxImage } from './ui/MdxImage';
 import { MdxPre } from './ui/MdxPre';
+import { Shot } from './ui/Shot';
 const Flow = ({ steps }: { steps: string }) => (
   <div className="flow">
     <ol>
@@ -15,4 +16,4 @@ const Flow = ({ steps }: { steps: string }) => (
     </ol>
   </div>
 );
-export const MDXComponents = { img: MdxImage, pre: MdxPre, Flow };
+export const MDXComponents = { img: MdxImage, pre: MdxPre, Flow, Shot };
